@@ -3,7 +3,7 @@ name: Deploy portfolio website
 # Builds the site and publishes it with GitHub Pages (runs on every change to main, or by hand):
 # videos come from the "v1" release, the page from index.html,
 # covers are cut from the videos at the times in covers.txt,
-# the resume is decoded from resume.webp.b64.
+# the resume is decoded from resume.avif.b64.
 on:
   push:
     branches: [main]
@@ -25,9 +25,14 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
       - name: Install tools
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg img2pdf
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          python -m pip install --quiet pillow img2pdf
       - name: Build site
         env:
           GH_TOKEN: ${{ github.token }}
@@ -39,10 +44,9 @@ jobs:
           while read -r name t; do
             ffmpeg -nostdin -v error -y -ss "$t" -i "_site/$name.mp4" -frames:v 1 -q:v 4 "_site/$name.jpg"
           done < covers.txt
-          if [ -f resume.webp.b64 ]; then
-            base64 -d resume.webp.b64 > /tmp/resume.webp
-            ffmpeg -nostdin -v error -y -i /tmp/resume.webp _site/resume.png
-            ffmpeg -nostdin -v error -y -i /tmp/resume.webp -q:v 2 /tmp/resume.jpg
+          if [ -f resume.avif.b64 ]; then
+            base64 -d resume.avif.b64 > /tmp/resume.avif
+            python -c "from PIL import Image; im = Image.open('/tmp/resume.avif').convert('RGB'); im.save('_site/resume.png', optimize=True); im.save('/tmp/resume.jpg', quality=90)"
             img2pdf --pagesize A4 -o _site/resume.pdf /tmp/resume.jpg
           fi
           touch _site/.nojekyll
@@ -50,9 +54,9 @@ jobs:
           echo "videos: $(ls _site/*.mp4 | wc -l), covers: $(ls _site/*.jpg | wc -l)"
           test "$(ls _site/*.mp4 | wc -l)" -eq 19
           test "$(ls _site/*.jpg | wc -l)" -eq 19
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
