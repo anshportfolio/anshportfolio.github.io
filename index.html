@@ -1,0 +1,354 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Ansh Edits | Video Editor Portfolio</title>
+<meta name="claude:search" content="A personal video editing portfolio where reels are sorted into UGC ads, AI video and motion graphics. Visitors switch categories, play each vertical video in a pop-up player, view or download the resume and copy the email address. Clean white layout with big bold type and one red accent, like a creator showreel page.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Ansh Lahoti, video editor and motion designer: UGC ads, AI video and motion graphics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a calm, plain personal site a recruiter can judge in five seconds
+   IDEA a clean screening room: the name, then the work, nothing in between
+   PICTURE the work grid itself, reels in true 9:16 and 16:9 frames
+   COLOUR white ground, ink #0a0a0a, cool greys, one accent red for the email action and the rec dot
+   TYPE Inter Tight 700 display + Inter text
+   LAYOUT laptop: big name and role across the top, sticky category bar, grids; phone: same order, 2-up reels */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;--bg:#ffffff;--ink:#0a0a0a;--muted:#5c5c66;--line:#e6e6ea;--surface:#f4f4f6;--accent:#e11d2e;--on-accent:#ffffff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+p{margin:0}
+a{color:inherit}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{padding-block:18px}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-weight:600;text-decoration:none;font-size:16px;letter-spacing:-.005em}
+.brand .short{display:none}
+@media(max-width:600px){.brand .full{display:none}.brand .short{display:inline}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px/1 Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .15s,background .15s}
+.btn:hover{background:var(--surface)}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible,.card:focus-visible,[role=tab]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn-primary:hover{background:color-mix(in srgb,var(--accent) 88%,#000)}
+.sm{min-height:38px;padding:0 16px;font-size:14px}
+.hero{padding-block:clamp(48px,7vw,104px) clamp(40px,6vw,80px)}
+.hero h1{font-size:clamp(52px,9vw,120px);font-weight:700;letter-spacing:-.035em}
+.role{font:600 clamp(22px,2.8vw,34px)/1.2 "Inter Tight",Inter,sans-serif;letter-spacing:-.015em;margin-top:clamp(12px,1.6vw,20px)}
+.intro{color:var(--muted);font-size:clamp(17px,1.4vw,19px);line-height:1.6;max-width:38em;margin-top:clamp(14px,1.6vw,20px)}
+.badge-sample{position:absolute;top:10px;left:10px;font-size:12px;font-weight:600;line-height:1;padding:6px 9px;border-radius:999px;background:rgba(10,10,10,.72);color:#fff}
+.tabs-bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-block:1px solid var(--line)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+[role=tab]{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid transparent;background:transparent;color:var(--muted);font:600 14px/1 Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+[role=tab]:hover{color:var(--ink);background:var(--surface)}
+[role=tab][aria-selected=true]{background:var(--ink);color:var(--bg)}
+.work{padding-block:8px 24px}
+.cat{padding-block:clamp(28px,4vw,48px);border-bottom:1px solid var(--line)}
+.cat:last-child{border-bottom:0}
+.cat-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.cat-head h2{font-size:clamp(26px,3vw,36px);font-weight:700}
+.cat-head p{color:var(--muted);max-width:40em;margin-top:8px}
+.count{color:var(--muted);font-size:14px;white-space:nowrap}
+.grid{display:grid;gap:clamp(12px,1.6vw,20px)}
+.grid.r916{grid-template-columns:repeat(4,minmax(0,1fr))}
+.grid.r169{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid+.grid{margin-top:clamp(20px,2.4vw,32px)}
+.card{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;text-align:left;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+.thumb{position:relative;border-radius:16px;overflow:hidden;background:var(--surface);border:1px solid var(--line);transition:transform .2s}
+.thumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.r916 .thumb{aspect-ratio:9/16}
+.r169 .thumb{aspect-ratio:16/9}
+.card:hover .thumb{transform:translateY(-3px)}
+.play{position:absolute;right:10px;bottom:10px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;opacity:0;transition:opacity .2s}
+.card:hover .play,.card:focus-visible .play{opacity:1}
+.cap{display:grid;gap:2px;padding-top:10px}
+.cap b{font-weight:600;font-size:15px;line-height:1.3}
+.cap span{color:var(--muted);font-size:13px}
+.resume{padding-block:clamp(40px,6vw,80px);border-top:1px solid var(--line)}
+.resume .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px 32px;flex-wrap:wrap}
+.resume h2{font-size:clamp(28px,3.4vw,42px);font-weight:700}
+.resume p{color:var(--muted);margin-top:8px}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.contact{background:var(--surface);padding-block:clamp(40px,6vw,72px)}
+.email{font:600 clamp(18px,2vw,22px)/1.2 "Inter Tight",Inter,sans-serif;overflow-wrap:anywhere}
+.foot{padding-block:24px;color:var(--muted);font-size:14px}
+dialog{border:0;padding:0;background:transparent;max-width:min(960px,94vw);width:100%;color:var(--ink)}
+dialog::backdrop{background:rgba(10,10,10,.78)}
+.pl{position:relative;background:var(--bg);border-radius:20px;overflow:hidden;display:grid}
+.pl video{width:100%;max-height:72vh;background:#000;display:block}
+.pl-info{padding:18px 20px 20px}
+.pl-info h3{font-size:22px;font-weight:700}
+.pl-meta{color:var(--muted);font-size:14px;margin-top:6px}
+.close{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#0a0a0a;font-size:22px;line-height:1;cursor:pointer}
+#resume-dialog{max-width:min(900px,96vw)}
+.rv{background:var(--bg);border-radius:20px;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr);max-height:92vh}
+.rv-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 12px 12px 20px;border-bottom:1px solid var(--line)}
+.rv-bar b{font-weight:600}
+.rv-page{overflow:auto;background:var(--surface);padding:clamp(8px,2vw,20px)}
+.rv-page img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.close-rv{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+.dl-note{color:var(--muted);font-size:13px;margin-top:8px}
+@media(max-width:760px){.grid.r916{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.r169{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.thumb{transition:none}}
+</style>
+
+<header class="band top">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="full">Video Editing &amp; Motion Graphics Portfolio</span><span class="short">Portfolio</span></a>
+    <a class="btn btn-primary sm" href="#contact">Email me</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="band hero">
+    <div class="wrap">
+      <h1>Hi, I'm Ansh.</h1>
+      <p class="role">Video editor and motion designer</p>
+      <p class="intro">I have 2.5+ years of experience editing UGC ads and reels for skincare, lifestyle and fashion brands. I mix sharp storytelling, motion design and AI video to make content that stops the scroll and grows brands on Instagram.</p>
+    </div>
+  </section>
+
+  <div class="tabs-bar">
+    <div class="band"><div class="wrap tabs" role="tablist" aria-label="Work categories"></div></div>
+  </div>
+
+  <section class="band work" id="work" role="tabpanel" aria-label="Work"><div class="wrap" id="sections"></div></section>
+
+  <section class="band resume" id="resume">
+    <div class="wrap">
+      <div>
+        <h2>Resume</h2>
+        <p>You can see my resume here.</p>
+      </div>
+      <div class="row">
+        <button class="btn" type="button" data-view-resume>View resume</button>
+        <a class="btn btn-primary" href="resume.pdf" download="Ansh-Lahoti-Resume.pdf" data-dl>Download resume</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band contact" id="contact">
+    <div class="wrap row">
+      <a class="btn btn-primary" href="mailto:chiraaglahoti@gmail.com">Email me</a>
+      <span class="email" id="email">chiraaglahoti@gmail.com</span>
+      <button class="btn" type="button" data-copy="email">Copy email</button>
+    </div>
+  </section>
+</main>
+
+<footer class="band foot"><div class="wrap">© 2026 Ansh Lahoti</div></footer>
+
+<dialog id="player" aria-label="Video player">
+  <div class="pl">
+    <video controls playsinline aria-label="Selected video"></video>
+    <div class="pl-info"><h3 id="pl-title"></h3><p class="pl-meta" id="pl-meta"></p></div>
+    <button class="close" type="button" aria-label="Close player">×</button>
+  </div>
+</dialog>
+
+<dialog id="resume-dialog" aria-label="Resume">
+  <div class="rv">
+    <div class="rv-bar">
+      <b>Ansh Lahoti, resume</b>
+      <div class="row">
+        <a class="btn btn-primary sm" href="resume.pdf" download="Ansh-Lahoti-Resume.pdf" data-dl>Download PDF</a>
+        <button class="close-rv" type="button" aria-label="Close resume">×</button>
+      </div>
+    </div>
+    <div class="rv-page"><img src="resume.png" alt="Ansh Lahoti's resume" width="1240" height="1754" loading="lazy"></div>
+  </div>
+</dialog>
+
+<script>
+{
+const CATEGORIES = [
+  { id: 'all', label: 'All work' },
+  { id: 'talking-head', label: 'UGC ads', desc: 'Creator ads cut for hook, pace and clarity: strong hooks, B-roll that matches the words, motion text, captions and sound.' },
+  { id: 'ai', label: 'AI video', desc: 'Product ads and character reels made with AI video tools, then edited like real footage.' },
+  { id: 'motion', label: 'Motion graphics', desc: 'Animated text, frames and offer callouts mixed with AI footage, made to explain the offer fast.' }
+];
+const RATIOS = ['9:16', '16:9', '1:1'];
+const S = (n) => ({ src: `${n}.mp4`, poster: `${n}.jpg` });
+const WORK = [
+  { id: 'ugc-noorly', cat: 'talking-head', ratio: '9:16', title: 'Noorly laundry pods', meta: 'UGC ad with motion graphics, 34s', ...S('ugc-noorly') },
+  { id: 'ugc-interviewiq', cat: 'talking-head', ratio: '9:16', title: 'InterviewIQ AI hiring app', meta: 'UGC ad with UI animation, 42s', ...S('ugc-interviewiq') },
+  { id: 'ugc-hemara', cat: 'talking-head', ratio: '9:16', title: 'Hemara jewellery', meta: 'News-hook UGC ad, 48s', ...S('ugc-hemara') },
+  { id: 'ugc-sober', cat: 'talking-head', ratio: '9:16', title: 'SOBER cocktails in a can', meta: 'UGC ad, drinks brand, 44s', ...S('ugc-sober') },
+  { id: 'ugc-milaza', cat: 'talking-head', ratio: '9:16', title: 'Milaza jewellery', meta: 'UGC ad, jewellery brand, 41s', ...S('ugc-milaza') },
+  { id: 'ugc-irontailor', cat: 'talking-head', ratio: '9:16', title: 'Iron Tailor leather wallet', meta: 'UGC ad, fashion brand, 48s', ...S('ugc-irontailor') },
+  { id: 'ugc-serum', cat: 'talking-head', ratio: '9:16', title: 'Niacinamide serum', meta: 'Hinglish UGC ad, skincare, 45s', ...S('ugc-serum') },
+  { id: 'ugc-stablemoney', cat: 'talking-head', ratio: '9:16', title: 'Stable Money FD app', meta: 'Telugu UGC ad, fintech, 48s', ...S('ugc-stablemoney') },
+  { id: 'ai-miloe-lumirinse', cat: 'ai', ratio: '9:16', title: 'Miloe Lumi Rinse face wash', meta: 'AI product ad, 14s', ...S('ai-miloe-lumirinse') },
+  { id: 'ai-miloe-moussemelt', cat: 'ai', ratio: '9:16', title: 'Miloe Mousse Melt cream', meta: 'AI product ad, 16s', ...S('ai-miloe-moussemelt') },
+  { id: 'ai-miloe-barrierbalm', cat: 'ai', ratio: '9:16', title: 'Miloe Barrier Balm', meta: 'AI product ad, 15s', ...S('ai-miloe-barrierbalm') },
+  { id: 'ai-vedsahab-kabz', cat: 'ai', ratio: '9:16', title: 'Ved Sahab: constipation remedy', meta: 'AI character reel, Hindi, 48s', ...S('ai-vedsahab-kabz') },
+  { id: 'ai-vedsahab-ediyan', cat: 'ai', ratio: '9:16', title: 'Ved Sahab: cracked heels remedy', meta: 'AI character reel, Hindi, 38s', ...S('ai-vedsahab-ediyan') },
+  { id: 'ai-upliftai', cat: 'ai', ratio: '9:16', title: 'Uplift AI SEO software', meta: 'AI video with motion graphics, 25s', ...S('ai-upliftai') },
+  { id: 'ai-audioarray-amw47', cat: 'ai', ratio: '16:9', title: 'Audio Array AM-W47 voice amplifier', meta: 'AI product ad, 16:9, 31s', ...S('ai-audioarray-amw47') },
+  { id: 'ai-nexlev-spotcleaner', cat: 'ai', ratio: '16:9', title: 'NexLev Spot Cleaner', meta: 'AI product ad, 16:9, 36s', ...S('ai-nexlev-spotcleaner') },
+  { id: 'ai-audioarray-ai14', cat: 'ai', ratio: '16:9', title: 'Audio Array AI-14 mixer', meta: 'AI product ad, 16:9, 37s', ...S('ai-audioarray-ai14') },
+  { id: 'mg-yantra-1', cat: 'motion', ratio: '9:16', title: 'Baglamukhi Yantra ad', meta: 'AI video + motion graphics, 40s', ...S('mg-yantra-1') },
+  { id: 'mg-yantra-2', cat: 'motion', ratio: '9:16', title: 'Baglamukhi Yantra ad, version 2', meta: 'AI video + motion graphics, 30s', ...S('mg-yantra-2') }
+];
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const validCat = (c) => CATEGORIES.some((k) => k.id === c && c !== 'all');
+const filterItems = (items, cat) => (validCat(cat) ? items.filter((i) => i.cat === cat) : items.slice());
+function validateItems(items) {
+  const errs = [];
+  const seen = new Set();
+  items.forEach((i, n) => {
+    const at = i.id || `#${n}`;
+    if (!i.id) errs.push(`${at}: missing id`);
+    else if (seen.has(i.id)) errs.push(`${at}: duplicate id`);
+    seen.add(i.id);
+    if (!i.title) errs.push(`${at}: missing title`);
+    if (!validCat(i.cat)) errs.push(`${at}: unknown category "${i.cat}"`);
+    if (!RATIOS.includes(i.ratio)) errs.push(`${at}: unsupported ratio "${i.ratio}"`);
+    if (!i.src) errs.push(`${at}: missing video file`);
+  });
+  return errs;
+}
+window.__pf = { CATEGORIES, WORK, filterItems, validateItems, esc };
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const byId = Object.fromEntries(WORK.map((i) => [i.id, i]));
+const badge = (i) => (i.sample ? '<span class="badge-sample">Sample</span>' : '');
+const playIcon = '<span class="play" aria-hidden="true"><svg width="14" height="16" viewBox="0 0 14 16"><path d="M1 1.5v13l12-6.5z" fill="#0a0a0a"/></svg></span>';
+
+const tablist = document.querySelector('[role=tablist]');
+tablist.innerHTML = CATEGORIES.map((c) => `<button type="button" role="tab" id="tab-${c.id}" aria-controls="work" aria-selected="false" data-cat="${c.id}">${esc(c.label)}</button>`).join('');
+
+document.getElementById('sections').innerHTML = CATEGORIES.slice(1).map((c) => {
+  const items = filterItems(WORK, c.id);
+  // tall videos first, wide (16:9) videos in their own row below, so nothing is cropped
+  const groups = [items.filter((i) => i.ratio !== '16:9'), items.filter((i) => i.ratio === '16:9')].filter((g) => g.length);
+  return `<section class="cat" id="sec-${c.id}" data-cat="${c.id}" aria-labelledby="h-${c.id}">
+    <div class="cat-head"><div><h2 id="h-${c.id}">${esc(c.label)}</h2><p>${esc(c.desc)}</p></div><span class="count">${items.length} ${items.length === 1 ? 'piece' : 'pieces'}</span></div>
+    ${groups.map((g) => `<div class="grid ${g[0].ratio === '16:9' ? 'r169' : 'r916'}">${g.map((i) => `<button type="button" class="card" data-id="${esc(i.id)}" data-cat="${esc(i.cat)}" data-src="${esc(i.src)}"${i.sample ? ' data-sample' : ''} aria-label="Play ${esc(i.title)}">
+      <div class="thumb"><video muted loop playsinline preload="none" poster="${esc(i.poster)}" src="${esc(i.src)}" aria-label="${esc(i.title)}"></video>${badge(i)}${playIcon}</div>
+      <div class="cap"><b>${esc(i.title)}</b><span>${esc(i.meta)}</span></div></button>`).join('')}</div>`).join('')}
+  </section>`;
+}).join('');
+
+const tabs = [...tablist.querySelectorAll('[role=tab]')];
+function setFilter(cat, fromClick) {
+  const c = validCat(cat) ? cat : 'all';
+  tabs.forEach((t) => {
+    const on = t.dataset.cat === c;
+    t.setAttribute('aria-selected', String(on));
+    t.tabIndex = on ? 0 : -1;
+  });
+  document.querySelectorAll('.cat').forEach((s) => { s.hidden = c !== 'all' && s.dataset.cat !== c; });
+  document.querySelectorAll('.card').forEach((k) => { k.hidden = c !== 'all' && k.dataset.cat !== c; });
+  if (fromClick) {
+    if (c === 'all') history.replaceState(null, '', location.pathname + location.search);
+    else if (location.hash !== '#' + c) history.replaceState(null, '', '#' + c);
+  }
+}
+tablist.addEventListener('click', (e) => {
+  const t = e.target.closest('[role=tab]');
+  if (t) setFilter(t.dataset.cat, true);
+});
+tablist.addEventListener('keydown', (e) => {
+  const n = tabs.indexOf(document.activeElement);
+  if (n < 0 || !['ArrowRight', 'ArrowLeft'].includes(e.key)) return;
+  const next = tabs[(n + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+  next.focus();
+  setFilter(next.dataset.cat, true);
+});
+const fromHash = () => setFilter(location.hash.slice(1), false);
+addEventListener('hashchange', fromHash);
+fromHash();
+
+document.querySelectorAll('.card').forEach((card) => {
+  const v = card.querySelector('video');
+  card.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && !reduce) v.play().catch(() => {}); });
+  card.addEventListener('pointerleave', () => { v.pause(); v.currentTime = 0; });
+});
+
+const dlg = document.getElementById('player');
+const pv = dlg.querySelector('video');
+let opener = null;
+document.getElementById('sections').addEventListener('click', (e) => {
+  const card = e.target.closest('.card[data-src]');
+  if (!card) return;
+  const i = byId[card.dataset.id];
+  opener = card;
+  pv.src = i.src;
+  pv.poster = i.poster;
+  pv.setAttribute('aria-label', i.title);
+  document.getElementById('pl-title').textContent = i.title;
+  document.getElementById('pl-meta').textContent = i.sample ? `${i.meta}. Sample clip.` : i.meta;
+  dlg.showModal();
+  pv.play().catch(() => {});
+});
+dlg.querySelector('.close').addEventListener('click', () => dlg.close());
+dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+dlg.addEventListener('close', () => {
+  pv.pause();
+  pv.removeAttribute('src');
+  pv.load();
+  opener?.focus();
+});
+
+const rd = document.getElementById('resume-dialog');
+let rdOpener = null;
+document.querySelector('[data-view-resume]').addEventListener('click', (e) => {
+  rdOpener = e.currentTarget;
+  rd.showModal();
+});
+rd.querySelector('.close-rv').addEventListener('click', () => rd.close());
+rd.addEventListener('click', (e) => { if (e.target === rd) rd.close(); });
+rd.addEventListener('close', () => rdOpener?.focus());
+
+// Inside the Claude viewer, plain download links are blocked, so save through the
+// viewer's downloads capability. On a normal website the link downloads on its own.
+let downloads = null;
+let resumeBlob = null;
+window.claude?.use?.('downloads').then((d) => {
+  downloads = d;
+  if (d) fetch('resume.pdf').then((r) => (r.ok ? r.blob() : null)).then((b) => { resumeBlob = b; }).catch(() => {});
+}).catch(() => {});
+document.querySelectorAll('[data-dl]').forEach((a) => {
+  const label = a.textContent;
+  a.addEventListener('click', async (e) => {
+    if (!downloads) return;
+    e.preventDefault();
+    try {
+      const data = resumeBlob || await (await fetch('resume.pdf')).blob();
+      await downloads.save({ filename: 'Ansh-Lahoti-Resume.pdf', data });
+      a.textContent = 'Saved';
+    } catch (err) {
+      if (err && err.code === 'declined') return;
+      a.textContent = 'Could not save, use View resume';
+    }
+    setTimeout(() => { a.textContent = label; }, 2500);
+  });
+});
+
+document.querySelectorAll('[data-copy]').forEach((b) => {
+  const label = b.textContent;
+  b.addEventListener('click', async () => {
+    const el = document.getElementById(b.dataset.copy);
+    try {
+      await navigator.clipboard.writeText(el.textContent.trim());
+      b.textContent = 'Copied';
+    } catch (err) {
+      const r = document.createRange();
+      r.selectNodeContents(el);
+      getSelection().removeAllRanges();
+      getSelection().addRange(r);
+      b.textContent = 'Selected, now copy it';
+    }
+    setTimeout(() => { b.textContent = label; }, 2200);
+  });
+});
+}
+</script>
+
+</body></html>
