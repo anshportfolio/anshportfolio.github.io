@@ -1,12 +1,10 @@
 name: Deploy portfolio website
 
-# Builds the site and publishes it with GitHub Pages:
+# Builds the site and publishes it with GitHub Pages (runs on every change to main, or by hand):
 # videos come from the "v1" release, the page from index.html,
 # covers are cut from the videos at the times in covers.txt,
 # the resume is decoded from resume.webp.b64.
 on:
-  release:
-    types: [published]
   push:
     branches: [main]
   workflow_dispatch:
