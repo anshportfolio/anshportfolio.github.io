@@ -1,0 +1,40 @@
+name: Deploy portfolio website
+
+# Builds the site from the files attached to the "v1" release and publishes it with GitHub Pages.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Collect site files from the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p _site
+          gh release download v1 --repo "${{ github.repository }}" --dir _site --clobber
+          touch _site/.nojekyll
+          test -f _site/index.html
+          ls -la _site
+          echo "files: $(ls _site | wc -l)"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
