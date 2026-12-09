@@ -1,9 +1,13 @@
 name: Deploy portfolio website
 
-# Builds the site from the files attached to the "v1" release and publishes it with GitHub Pages.
+# Builds the site and publishes it with GitHub Pages:
+# videos come from the "v1" release, the page from index.html,
+# covers are cut from the videos, the resume is decoded from resume.pdf.b64.
 on:
   release:
     types: [published]
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -22,16 +26,27 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Collect site files from the release
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg poppler-utils
+      - name: Build site
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p _site
-          gh release download v1 --repo "${{ github.repository }}" --dir _site --clobber
+          gh release download v1 --repo "${{ github.repository }}" --dir _site --pattern "*.mp4" --clobber
+          cp index.html _site/
+          while read -r name t; do
+            ffmpeg -v error -y -ss "$t" -i "_site/$name.mp4" -frames:v 1 -q:v 4 "_site/$name.jpg"
+          done < covers.txt
+          if [ -f resume.pdf.b64 ]; then
+            base64 -d resume.pdf.b64 > _site/resume.pdf
+            pdftoppm -png -r 150 -singlefile _site/resume.pdf _site/resume
+          fi
           touch _site/.nojekyll
-          test -f _site/index.html
           ls -la _site
-          echo "files: $(ls _site | wc -l)"
+          echo "videos: $(ls _site/*.mp4 | wc -l), covers: $(ls _site/*.jpg | wc -l)"
+          test "$(ls _site/*.mp4 | wc -l)" -eq 19
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
